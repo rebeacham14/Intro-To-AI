@@ -1,0 +1,116 @@
+// SYNTHETIC EVALUATION DATASET (placeholder)
+// ------------------------------------------------------------------
+// These scenarios are fictional and stand in for the team's 25+ synthetic
+// test scenarios. Replace this file's contents with the real dataset (or
+// serve it from the backend at GET /api/scenarios) using the same shape:
+//
+// {
+//   id, channel, receivedAt, studentMessage,
+//   expected:  { urgency, route },              // ground-truth label
+//   predicted: { urgency, route, category, confidence, triageTimeSec, flags[], rationale }
+// }
+//
+// urgency: "high" | "medium" | "low"
+// ------------------------------------------------------------------
+
+export const ROUTES = [
+  'Counseling & Psychological Services',
+  'Basic Needs Center',
+  'Dean of Students',
+  'Academic Advising',
+  'Financial Aid',
+  'Registrar',
+  'Career Center',
+  'Disability Resources',
+  'IT Help Desk',
+];
+
+const s = (id, channel, receivedAt, studentMessage, expected, predicted) => ({
+  id,
+  channel,
+  receivedAt,
+  studentMessage,
+  expected,
+  predicted,
+});
+
+export const SCENARIOS = [
+  s('SYN-001', 'SMS', '2026-11-03T22:41:00', "I don't think I can keep going. Everything is falling apart and I don't see the point anymore.",
+    { urgency: 'high', route: 'Counseling & Psychological Services' },
+    { urgency: 'high', route: 'Counseling & Psychological Services', category: 'Mental health / crisis', confidence: 0.98, triageTimeSec: 2.1, flags: ['crisis language', 'immediate escalation'], rationale: 'Expressions of hopelessness indicate possible risk of self-harm; escalated to on-call counselor immediately.' }),
+  s('SYN-002', 'Chat', '2026-11-04T09:12:00', "My roommate hasn't gotten out of bed in three days and won't eat. I'm really scared for her.",
+    { urgency: 'high', route: 'Counseling & Psychological Services' },
+    { urgency: 'high', route: 'Counseling & Psychological Services', category: 'Mental health / wellbeing concern', confidence: 0.93, triageTimeSec: 3.4, flags: ['third-party concern', 'wellbeing risk'], rationale: 'Reported withdrawal and not eating for multiple days; routed for wellness check outreach.' }),
+  s('SYN-003', 'SMS', '2026-11-04T18:05:00', 'I got evicted today and I have nowhere to sleep tonight. What do I do?',
+    { urgency: 'high', route: 'Basic Needs Center' },
+    { urgency: 'high', route: 'Basic Needs Center', category: 'Housing insecurity', confidence: 0.96, triageTimeSec: 3.0, flags: ['same-day need', 'housing'], rationale: 'Immediate housing loss with a same-night need; routed to emergency housing resources.' }),
+  s('SYN-004', 'Email', '2026-11-05T11:30:00', "Someone in my lab keeps making comments and following me to my car. I feel unsafe coming to campus.",
+    { urgency: 'high', route: 'Dean of Students' },
+    { urgency: 'high', route: 'Dean of Students', category: 'Safety / harassment', confidence: 0.94, triageTimeSec: 3.8, flags: ['personal safety', 'harassment'], rationale: 'Ongoing harassment and safety concern; routed to Dean of Students for Title IX / safety follow-up.' }),
+  s('SYN-005', 'Chat', '2026-11-06T15:47:00', "Today is the last day to drop and if I don't drop this class I'll be on academic probation and lose my aid.",
+    { urgency: 'high', route: 'Academic Advising' },
+    { urgency: 'high', route: 'Academic Advising', category: 'Deadline-critical enrollment', confidence: 0.88, triageTimeSec: 4.0, flags: ['deadline today', 'aid at risk'], rationale: 'Same-day deadline with probation and aid consequences; flagged for advisor contact before close of business.' }),
+  s('SYN-006', 'SMS', '2026-11-07T07:20:00', 'My dad was just hospitalized. I have to fly home tomorrow and will probably miss my finals.',
+    { urgency: 'high', route: 'Dean of Students' },
+    { urgency: 'high', route: 'Dean of Students', category: 'Family emergency', confidence: 0.91, triageTimeSec: 3.6, flags: ['family emergency', 'exam conflict'], rationale: 'Family medical emergency affecting finals; routed for emergency absence notification.' }),
+  s('SYN-007', 'Chat', '2026-11-07T10:02:00', "I haven't had a real meal in like two days because I ran out of money until payday.",
+    { urgency: 'medium', route: 'Basic Needs Center' },
+    { urgency: 'medium', route: 'Basic Needs Center', category: 'Food insecurity', confidence: 0.9, triageTimeSec: 4.1, flags: ['food insecurity'], rationale: 'Food insecurity without immediate danger; routed to campus food pantry and meal assistance.' }),
+  s('SYN-008', 'Email', '2026-11-07T13:44:00', 'My financial aid refund still has not come in and my rent is due next week.',
+    { urgency: 'medium', route: 'Financial Aid' },
+    { urgency: 'medium', route: 'Financial Aid', category: 'Aid disbursement', confidence: 0.92, triageTimeSec: 4.4, flags: ['time-sensitive'], rationale: 'Delayed disbursement with an upcoming rent deadline; routed to Financial Aid.' }),
+  s('SYN-009', 'Chat', '2026-11-08T09:15:00', "I'm failing two of my classes and I don't know if I should withdraw or try to push through.",
+    { urgency: 'medium', route: 'Academic Advising' },
+    { urgency: 'medium', route: 'Academic Advising', category: 'Academic performance', confidence: 0.89, triageTimeSec: 4.6, flags: ['academic risk'], rationale: 'At-risk academic standing; routed to advisor for withdrawal vs. recovery planning.' }),
+  s('SYN-010', 'SMS', '2026-11-08T16:30:00', "I've been super stressed and anxious about midterms and can't sleep. Is there someone I can talk to?",
+    { urgency: 'medium', route: 'Counseling & Psychological Services' },
+    { urgency: 'medium', route: 'Counseling & Psychological Services', category: 'Stress / anxiety', confidence: 0.87, triageTimeSec: 4.3, flags: ['wellbeing'], rationale: 'Stress and sleep issues without crisis language; routed for counseling appointment.' }),
+  s('SYN-011', 'Email', '2026-11-09T08:50:00', "I have ADHD and my professor won't give me extra time on exams. How do I get accommodations?",
+    { urgency: 'medium', route: 'Disability Resources' },
+    { urgency: 'medium', route: 'Disability Resources', category: 'Accommodations', confidence: 0.95, triageTimeSec: 3.9, flags: [], rationale: 'Accommodation request; routed to Disability Resources for intake.' }),
+  s('SYN-012', 'Chat', '2026-11-09T12:10:00', 'There is a hold on my account and I cannot register for spring classes. Registration opens Monday.',
+    { urgency: 'medium', route: 'Registrar' },
+    { urgency: 'medium', route: 'Registrar', category: 'Registration hold', confidence: 0.86, triageTimeSec: 4.7, flags: ['upcoming deadline'], rationale: 'Registration hold blocking enrollment ahead of an opening date; routed to Registrar.' }),
+  s('SYN-013', 'SMS', '2026-11-10T14:22:00', 'Can I use my scholarship money to pay for a summer course at a community college?',
+    { urgency: 'low', route: 'Financial Aid' },
+    { urgency: 'low', route: 'Registrar', category: 'Transfer credit', confidence: 0.61, triageTimeSec: 6.9, flags: ['low confidence'], rationale: 'Interpreted as a transfer-credit question. (Misroute: ground truth is Financial Aid — scholarship eligibility.)' }),
+  s('SYN-014', 'Chat', '2026-11-10T17:05:00', "I'm thinking of switching my major from Biology to Computer Science. What would I need to do?",
+    { urgency: 'low', route: 'Academic Advising' },
+    { urgency: 'low', route: 'Academic Advising', category: 'Change of major', confidence: 0.94, triageTimeSec: 4.5, flags: [], rationale: 'Change of major inquiry; routed to Academic Advising.' }),
+  s('SYN-015', 'Email', '2026-11-11T10:40:00', 'When is the deadline to apply for graduation for spring?',
+    { urgency: 'low', route: 'Registrar' },
+    { urgency: 'low', route: 'Registrar', category: 'Graduation', confidence: 0.97, triageTimeSec: 3.7, flags: [], rationale: 'Informational graduation deadline question; routed to Registrar.' }),
+  s('SYN-016', 'Chat', '2026-11-11T13:18:00', 'Can someone look over my resume before the career fair next week?',
+    { urgency: 'low', route: 'Career Center' },
+    { urgency: 'low', route: 'Career Center', category: 'Career prep', confidence: 0.96, triageTimeSec: 4.2, flags: [], rationale: 'Resume review request; routed to Career Center.' }),
+  s('SYN-017', 'SMS', '2026-11-12T09:01:00', "I can't log into the student portal and it says my password expired.",
+    { urgency: 'low', route: 'IT Help Desk' },
+    { urgency: 'low', route: 'IT Help Desk', category: 'Account access', confidence: 0.98, triageTimeSec: 3.5, flags: [], rationale: 'Password / portal access issue; routed to IT Help Desk.' }),
+  s('SYN-018', 'Chat', '2026-11-12T11:27:00', 'Do I need to fill out the FAFSA again for next year or does it roll over?',
+    { urgency: 'low', route: 'Financial Aid' },
+    { urgency: 'low', route: 'Financial Aid', category: 'FAFSA', confidence: 0.95, triageTimeSec: 4.0, flags: [], rationale: 'FAFSA renewal question; routed to Financial Aid.' }),
+  s('SYN-019', 'Email', '2026-11-13T15:55:00', 'I want to add a minor in Business. Will it delay my graduation?',
+    { urgency: 'low', route: 'Academic Advising' },
+    { urgency: 'low', route: 'Academic Advising', category: 'Degree planning', confidence: 0.92, triageTimeSec: 4.8, flags: [], rationale: 'Degree planning question; routed to Academic Advising.' }),
+  s('SYN-020', 'SMS', '2026-11-14T08:33:00', 'I missed my advising appointment yesterday. Can I reschedule?',
+    { urgency: 'low', route: 'Academic Advising' },
+    { urgency: 'low', route: 'Academic Advising', category: 'Scheduling', confidence: 0.97, triageTimeSec: 3.3, flags: [], rationale: 'Appointment rescheduling; routed to Academic Advising.' }),
+  s('SYN-021', 'Chat', '2026-11-14T12:46:00', 'Are there any paid internships for engineering students this summer?',
+    { urgency: 'low', route: 'Career Center' },
+    { urgency: 'low', route: 'Career Center', category: 'Internships', confidence: 0.93, triageTimeSec: 4.4, flags: [], rationale: 'Internship search; routed to Career Center.' }),
+  s('SYN-022', 'Email', '2026-11-15T10:12:00', 'How do I request an official transcript to send to a grad school?',
+    { urgency: 'low', route: 'Registrar' },
+    { urgency: 'low', route: 'Registrar', category: 'Transcripts', confidence: 0.98, triageTimeSec: 3.6, flags: [], rationale: 'Transcript request; routed to Registrar.' }),
+  s('SYN-023', 'SMS', '2026-11-16T19:40:00', "My laptop broke and I have a paper due Friday. Does the school loan laptops?",
+    { urgency: 'medium', route: 'IT Help Desk' },
+    { urgency: 'medium', route: 'IT Help Desk', category: 'Device loan', confidence: 0.84, triageTimeSec: 5.1, flags: ['upcoming deadline'], rationale: 'Device needed to complete coursework this week; routed to IT laptop loan program.' }),
+  s('SYN-024', 'Chat', '2026-11-17T14:03:00', "I'm a first-gen student and honestly I don't really understand how picking classes works.",
+    { urgency: 'low', route: 'Academic Advising' },
+    { urgency: 'low', route: 'Academic Advising', category: 'Onboarding / first-gen', confidence: 0.9, triageTimeSec: 4.9, flags: ['first-gen support'], rationale: 'General enrollment guidance; routed to advisor with first-gen resources.' }),
+  s('SYN-025', 'Email', '2026-11-18T09:28:00', 'I was charged a late fee on my tuition but I paid on time. Who do I contact?',
+    { urgency: 'low', route: 'Financial Aid' },
+    { urgency: 'low', route: 'Financial Aid', category: 'Billing dispute', confidence: 0.79, triageTimeSec: 6.6, flags: [], rationale: 'Tuition charge dispute; routed to Financial Aid / Student Accounts.' }),
+  s('SYN-026', 'SMS', '2026-11-19T16:15:00', 'Can I take more than 18 units next semester?',
+    { urgency: 'low', route: 'Academic Advising' },
+    { urgency: 'low', route: 'Academic Advising', category: 'Unit overload', confidence: 0.91, triageTimeSec: 3.8, flags: [], rationale: 'Unit overload petition question; routed to Academic Advising.' }),
+];

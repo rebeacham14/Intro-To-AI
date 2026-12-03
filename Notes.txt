@@ -1,0 +1,4 @@
+11/24/26
+
+• Label Simulated Metrics Clearly: On your Advisor Triage Dashboard, display live counters calculated from Justin’s 25+ synthetic test scenarios (e.g., Avg. Triage Time: 4.2 sec, Escalation Routing Accuracy: 96%, High-Urgency Flags Detected: 6).
+• Separate Real vs. Prototype Data: Add a small footnote in your UI and slides stating: "Baseline engagement metrics sourced from CPP/Mainstay public reports; triage metrics generated from synthetic evaluation dataset." Professors look closely for transparency around synthetic vs. production data.
