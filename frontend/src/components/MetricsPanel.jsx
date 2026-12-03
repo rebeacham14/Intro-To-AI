@@ -10,7 +10,7 @@ function StatCard({ label, value, hint, tone }) {
   );
 }
 
-export default function MetricsPanel({ metrics, total, replaying, loading, onReplay }) {
+export default function MetricsPanel({ metrics, total, replaying, loading, onReplay, predictionSource }) {
   const progress = total ? (metrics.count / total) * 100 : 0;
 
   return (
@@ -23,6 +23,11 @@ export default function MetricsPanel({ metrics, total, replaying, loading, onRep
             </h2>
             <p className="panel-note">
               Live counters computed from {total || '25+'} synthetic test scenarios — not production data.
+            </p>
+            <p className="panel-note">
+              {predictionSource === 'placeholder'
+                ? 'Predictions: placeholder values. Run "npm run evaluate" in the backend to score the real model.'
+                : `Predictions: real output from ${predictionSource} (safety rules + LLM triage).`}
             </p>
           </div>
           <button className="btn btn-ghost" onClick={onReplay} disabled={replaying || loading}>

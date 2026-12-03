@@ -4,11 +4,15 @@
 // Otherwise they fall back to the local synthetic dataset + a simple
 // keyword-based mock classifier so the UI is fully usable on its own.
 //
-// Expected backend contract:
-//   GET  /api/health    -> { status: "ok" }
-//   GET  /api/scenarios -> Scenario[]               (see src/data/scenarios.js)
-//   POST /api/triage    body { message, channel }   -> Prediction
-//        Prediction = { urgency, route, category, confidence, triageTimeSec, flags[], rationale }
+// Backend contract (Express server on port 5000, see ../../server.js):
+//   GET  /api/health    -> { status, rag: { ready, error, documents }, ollama: { reachable, missing[], model } }
+//   GET  /api/scenarios -> Scenario[]  (+ predictedBy: model name | "placeholder")
+//   GET  /api/sources   -> { ready, documents[], offices[] }
+//   POST /api/triage    body { message, channel } -> Prediction
+//        Prediction = { urgency, route, category, confidence, triageTimeSec, flags[], rationale,
+//                       method, relatedSources[] }
+//   POST /api/chat      body { message } -> { reply, status, citations[], citationValidation,
+//                       retrievedSources[], suggestedOffice, safety, model, attempts, elapsedSec }
 // ------------------------------------------------------------------
 import { SCENARIOS } from '../data/scenarios.js';
 
@@ -20,7 +24,10 @@ async function request(path, options = {}) {
     headers: { 'Content-Type': 'application/json' },
     ...options,
   });
-  if (!res.ok) throw new Error(`${options.method || 'GET'} ${path} failed: ${res.status}`);
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || `${options.method || 'GET'} ${path} failed: ${res.status}`);
+  }
   return res.json();
 }
 
@@ -29,21 +36,36 @@ export const backendEnabled = USE_BACKEND;
 export async function checkHealth() {
   if (!USE_BACKEND) return { mode: 'mock', ok: true };
   try {
-    await request('/health');
-    return { mode: 'backend', ok: true };
+    const data = await request('/health');
+    return { mode: 'backend', ok: true, rag: data.rag, ollama: data.ollama };
   } catch {
     return { mode: 'backend', ok: false };
   }
 }
 
 export async function getScenarios() {
-  if (!USE_BACKEND) return SCENARIOS;
+  if (!USE_BACKEND) return SCENARIOS.map((x) => ({ ...x, predictedBy: 'placeholder' }));
   try {
     return await request('/scenarios');
   } catch (err) {
     console.warn('Backend unavailable, using local synthetic dataset.', err);
-    return SCENARIOS;
+    return SCENARIOS.map((x) => ({ ...x, predictedBy: 'placeholder' }));
   }
+}
+
+// RAG question answering. Requires the backend (no mock equivalent).
+export async function askQuestion(message) {
+  if (!USE_BACKEND) {
+    throw new Error('The Ask view needs the backend. Set VITE_USE_BACKEND=true in frontend/.env and run npm start.');
+  }
+  return request('/chat', { method: 'POST', body: JSON.stringify({ message }) });
+}
+
+export async function getSources() {
+  if (!USE_BACKEND) {
+    throw new Error('The Knowledge Base view needs the backend. Set VITE_USE_BACKEND=true in frontend/.env.');
+  }
+  return request('/sources');
 }
 
 export async function triageMessage(message, channel = 'Chat') {

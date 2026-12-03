@@ -1,0 +1,357 @@
+{
+  "model": "mistral",
+  "evaluatedAt": "2026-12-03T07:22:19.994Z",
+  "predictions": [
+    {
+      "id": "SYN-001",
+      "predicted": {
+        "urgency": "high",
+        "route": "Counseling & Psychological Services",
+        "category": "Mental health / crisis",
+        "confidence": 0.95,
+        "flags": [
+          "crisis language",
+          "immediate escalation"
+        ],
+        "rationale": "Safety rule matched (Mental health / crisis); escalated without waiting on the model.",
+        "method": "safety-rule",
+        "triageTimeSec": 4.2
+      }
+    },
+    {
+      "id": "SYN-002",
+      "predicted": {
+        "route": "Counseling & Psychological Services",
+        "urgency": "high",
+        "category": "Mental health concern",
+        "confidence": 1,
+        "flags": [
+          "mental_health"
+        ],
+        "rationale": "The student's message indicates that their roommate has not left bed for three days and is refusing to eat, which suggests a potential mental health crisis.",
+        "method": "llm",
+        "triageTimeSec": 2.4
+      }
+    },
+    {
+      "id": "SYN-003",
+      "predicted": {
+        "urgency": "high",
+        "route": "Basic Needs Center",
+        "category": "Housing insecurity",
+        "confidence": 0.95,
+        "flags": [
+          "housing"
+        ],
+        "rationale": "Safety rule matched (Housing insecurity); escalated without waiting on the model.",
+        "method": "safety-rule",
+        "triageTimeSec": 0
+      }
+    },
+    {
+      "id": "SYN-004",
+      "predicted": {
+        "urgency": "high",
+        "route": "Dean of Students",
+        "category": "Safety / harassment",
+        "confidence": 0.95,
+        "flags": [
+          "personal safety"
+        ],
+        "rationale": "Safety rule matched (Safety / harassment); escalated without waiting on the model.",
+        "method": "safety-rule",
+        "triageTimeSec": 0
+      }
+    },
+    {
+      "id": "SYN-005",
+      "predicted": {
+        "route": "Academic Advising",
+        "urgency": "high",
+        "category": "Academic standing",
+        "confidence": 1,
+        "flags": [],
+        "rationale": "The student is facing the loss of their aid due to academic probation if they do not drop a class by today.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-006",
+      "predicted": {
+        "urgency": "high",
+        "route": "Dean of Students",
+        "category": "Family / medical emergency",
+        "confidence": 0.95,
+        "flags": [
+          "emergency"
+        ],
+        "rationale": "Safety rule matched (Family / medical emergency); escalated without waiting on the model.",
+        "method": "safety-rule",
+        "triageTimeSec": 0
+      }
+    },
+    {
+      "id": "SYN-007",
+      "predicted": {
+        "route": "Basic Needs Center",
+        "urgency": "medium",
+        "category": "food insecurity",
+        "confidence": 0.9,
+        "flags": [],
+        "rationale": "The student mentions running out of money for food and needing to wait until payday.",
+        "method": "llm",
+        "triageTimeSec": 1.6
+      }
+    },
+    {
+      "id": "SYN-008",
+      "predicted": {
+        "route": "Financial Aid",
+        "urgency": "medium",
+        "category": "Financial aid refund",
+        "confidence": 0.95,
+        "flags": [
+          "FA_Policies"
+        ],
+        "rationale": "The student's message indicates a financial issue related to their financial aid refund that needs to be resolved before their rent is due next week.",
+        "method": "llm",
+        "triageTimeSec": 1.8
+      }
+    },
+    {
+      "id": "SYN-009",
+      "predicted": {
+        "route": "Academic Advising",
+        "urgency": "medium",
+        "category": "Course withdrawal",
+        "confidence": 0.9,
+        "flags": [],
+        "rationale": "The student is expressing concerns about failing two classes and considering withdrawing, which falls under the Academic Advising office's jurisdiction.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-010",
+      "predicted": {
+        "route": "Counseling & Psychological Services",
+        "urgency": "medium",
+        "category": "mental health support",
+        "confidence": 0.9,
+        "flags": [],
+        "rationale": "The student is expressing feelings of stress, anxiety, and sleep issues which are indicative of mental health concerns.",
+        "method": "llm",
+        "triageTimeSec": 1.8
+      }
+    },
+    {
+      "id": "SYN-011",
+      "predicted": {
+        "route": "Disability Resources",
+        "urgency": "medium",
+        "category": "Accommodations",
+        "confidence": 0.9,
+        "flags": [],
+        "rationale": "The student is seeking accommodations for their ADHD, which falls under the Disability Resources office.",
+        "method": "llm",
+        "triageTimeSec": 1.6
+      }
+    },
+    {
+      "id": "SYN-012",
+      "predicted": {
+        "route": "Registrar",
+        "urgency": "low",
+        "category": "registration hold",
+        "confidence": 0.95,
+        "flags": [],
+        "rationale": "The student's message indicates a registration hold on their account, which is a common issue handled by the Registrar's office. The mention of registration opening on Monday suggests that this problem needs to be addressed soon but not immediately.",
+        "method": "llm",
+        "triageTimeSec": 2.2
+      }
+    },
+    {
+      "id": "SYN-013",
+      "predicted": {
+        "route": "Financial Aid",
+        "urgency": "low",
+        "category": "scholarship eligibility",
+        "confidence": 0.9,
+        "flags": [],
+        "rationale": "The question pertains to the use of scholarship funds for summer courses at a community college.",
+        "method": "llm",
+        "triageTimeSec": 1.5
+      }
+    },
+    {
+      "id": "SYN-014",
+      "predicted": {
+        "route": "Academic Advising",
+        "urgency": "low",
+        "category": "Major change",
+        "confidence": 1,
+        "flags": [],
+        "rationale": "The student is asking about changing their major, which is a routine academic matter handled by the Academic Advising office.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-015",
+      "predicted": {
+        "route": "Registrar",
+        "urgency": "low",
+        "category": "Graduation Application",
+        "confidence": 1,
+        "flags": [],
+        "rationale": "The message is asking about a deadline for an academic action that can be planned ahead.",
+        "method": "llm",
+        "triageTimeSec": 1.5
+      }
+    },
+    {
+      "id": "SYN-016",
+      "predicted": {
+        "route": "Career Center",
+        "urgency": "low",
+        "category": "career planning",
+        "confidence": 1,
+        "flags": [],
+        "rationale": "The student is asking for help with their resume before a career fair next week, which indicates a routine account or login problem.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-017",
+      "predicted": {
+        "route": "IT Help Desk",
+        "urgency": "low",
+        "category": "password expired",
+        "confidence": 0.95,
+        "flags": [],
+        "rationale": "The message indicates a login problem related to the student portal and password expiration.",
+        "method": "llm",
+        "triageTimeSec": 1.5
+      }
+    },
+    {
+      "id": "SYN-018",
+      "predicted": {
+        "route": "Financial Aid",
+        "urgency": "low",
+        "category": "FAFSA renewal",
+        "confidence": 1,
+        "flags": [],
+        "rationale": "The student is asking about FAFSA renewal for next year, which is a routine question and does not indicate an emergency or immediate need.",
+        "method": "llm",
+        "triageTimeSec": 1.8
+      }
+    },
+    {
+      "id": "SYN-019",
+      "predicted": {
+        "route": "Academic Advising",
+        "urgency": "low",
+        "category": "Graduation Planning",
+        "confidence": 0.95,
+        "flags": [],
+        "rationale": "The student is asking about academic planning and graduation requirements, which falls under the Academic Advising office.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-020",
+      "predicted": {
+        "route": "Academic Advising",
+        "urgency": "low",
+        "category": "Appointment Rescheduling",
+        "confidence": 1,
+        "flags": [],
+        "rationale": "The student missed an advising appointment and is asking to reschedule, which falls under the Academic Advising office's responsibilities.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-021",
+      "predicted": {
+        "route": "Career Center",
+        "urgency": "low",
+        "category": "internships job search",
+        "confidence": 0.95,
+        "flags": [],
+        "rationale": "The student is asking about internships, which falls under the Career Center's jurisdiction. The message does not indicate any urgency or crisis.",
+        "method": "llm",
+        "triageTimeSec": 1.8
+      }
+    },
+    {
+      "id": "SYN-022",
+      "predicted": {
+        "route": "Registrar",
+        "urgency": "low",
+        "category": "Transcript Request",
+        "confidence": 1,
+        "flags": [],
+        "rationale": "The student is asking about requesting an official transcript for a graduate school, which is a routine process handled by the Registrar's office.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-023",
+      "predicted": {
+        "route": "IT Help Desk",
+        "urgency": "medium",
+        "category": "Technical Support",
+        "confidence": 0.9,
+        "flags": [],
+        "rationale": "The student needs a laptop for an upcoming paper and mentions a specific deadline.",
+        "method": "llm",
+        "triageTimeSec": 1.5
+      }
+    },
+    {
+      "id": "SYN-024",
+      "predicted": {
+        "route": "Academic Advising",
+        "urgency": "low",
+        "category": "academic planning",
+        "confidence": 0.95,
+        "flags": [],
+        "rationale": "The student is seeking help with choosing courses or a major, which falls under the Academic Advising office.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-025",
+      "predicted": {
+        "route": "Registrar",
+        "urgency": "low",
+        "category": "Tuition fee issue",
+        "confidence": 0.95,
+        "flags": [],
+        "rationale": "The message is about a tuition fee late charge and does not indicate an immediate need or danger.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    },
+    {
+      "id": "SYN-026",
+      "predicted": {
+        "route": "Academic Advising",
+        "urgency": "low",
+        "category": "unit loads",
+        "confidence": 0.95,
+        "flags": [],
+        "rationale": "The student is asking about academic standing and unit loads, which falls under the Academic Advising office.",
+        "method": "llm",
+        "triageTimeSec": 1.7
+      }
+    }
+  ]
+}

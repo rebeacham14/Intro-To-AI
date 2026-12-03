@@ -4,7 +4,13 @@ function fmt(iso) {
   return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
-export default function DetailPanel({ item, onClose }) {
+const METHOD_LABEL = {
+  'safety-rule': 'Safety rule (deterministic, overrides the model)',
+  llm: 'Language model classification',
+  'keyword-fallback': 'Keyword rules (model unavailable)',
+};
+
+export default function DetailPanel({ item, onClose, onAsk, health }) {
   if (!item) {
     return (
       <section className="panel detail detail-empty">
@@ -53,6 +59,12 @@ export default function DetailPanel({ item, onClose }) {
         </dd>
         <dt>Triage time</dt>
         <dd>{p.triageTimeSec} sec</dd>
+        {p.method && (
+          <>
+            <dt>Decided by</dt>
+            <dd>{METHOD_LABEL[p.method] || p.method}</dd>
+          </>
+        )}
         {p.flags?.length > 0 && (
           <>
             <dt>Flags</dt>
@@ -67,6 +79,26 @@ export default function DetailPanel({ item, onClose }) {
         <h3>AI rationale</h3>
         <p>{p.rationale}</p>
       </div>
+
+      {p.relatedSources?.length > 0 && (
+        <details className="section section-inline">
+          <summary>Related policies <span className="muted">· {p.relatedSources.length}</span></summary>
+          <ul className="related">
+            {p.relatedSources.map((s) => (
+              <li key={s.source}>
+                <a href={s.source} target="_blank" rel="noreferrer">{s.title} ↗</a>
+                <span className="muted"> {s.office ? `· ${s.office} ` : ''}· {s.score.toFixed(2)}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      {health?.mode === 'backend' && health.ok && p.urgency !== 'high' && (
+        <button type="button" className="btn btn-ghost btn-sm ask-btn" onClick={() => onAsk(item.studentMessage)}>
+          Draft a cited answer with Billy →
+        </button>
+      )}
 
       {item.expected && (
         <div className={`eval ${correct ? 'eval-ok' : 'eval-bad'}`}>
